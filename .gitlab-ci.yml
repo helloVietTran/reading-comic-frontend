@@ -23,10 +23,11 @@ build:
   stage: build
 
   rules:
-    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_TAG =~ /^v/'
     - if: '$CI_COMMIT_BRANCH == "main"'
     - if: '$CI_COMMIT_BRANCH == "develop"'
     - if: '$CI_COMMIT_BRANCH == "staging"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
   script:
     - echo "=== 1. Generating .env file for Vite Build ==="
@@ -93,7 +94,7 @@ deploy:
     GIT_STRATEGY: none
 
   rules:
-    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_TAG =~ /^v/'
       variables:
         DEPLOY_ENV: production
     - if: '$CI_COMMIT_BRANCH == "main"'
