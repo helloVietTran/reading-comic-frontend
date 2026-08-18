@@ -5,7 +5,7 @@ const ChapterImageList = ({ data }) => {
   console.log(data)
   return (
     <>
-      {data.data.reverse().map((item) => {
+      {data.data.map((item) => {
         return (
           <Image src={item.fileUrl} key={item.fileName} alt={item.fileName} />
         );
