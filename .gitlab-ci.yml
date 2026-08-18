@@ -3,7 +3,6 @@ stages:
   - deploy
 
 variables:
-  IMAGE_NAME: "${IMAGE_NAME}"
   AWS_REGION: "ap-southeast-2"
 
 before_script:
@@ -28,6 +27,21 @@ build:
     - if: '$CI_COMMIT_BRANCH == "develop"'
     - if: '$CI_COMMIT_BRANCH == "staging"'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+    - if: '$CI_COMMIT_TAG =~ /^v/'
+      variables:
+        IMAGE_NAME: "${IMAGE_NAME_PROD:-reading-comic-frontend-prod}"
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      variables:
+        IMAGE_NAME: "${IMAGE_NAME_PROD:-reading-comic-frontend-prod}"
+
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      variables:
+        IMAGE_NAME: "${IMAGE_NAME_DEV:-reading-comic-frontend-dev}"
+
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      variables:
+        IMAGE_NAME: "${IMAGE_NAME_STAGING:-reading-comic-frontend-staging}"
 
   script:
     - echo "=== 1. Generating .env file for Vite Build ==="
