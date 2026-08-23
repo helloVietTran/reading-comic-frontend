@@ -6,7 +6,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  color: red!important;
+  color: #333;
   font-family: 'Nunito';
   
 
