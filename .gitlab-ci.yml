@@ -90,7 +90,7 @@ build:
       dotenv: build.env
 
   tags:
-    - reading-comic-frontend-runner
+    - gitlab-runner-reading
 
 deploy:
   stage: deploy
@@ -160,4 +160,4 @@ deploy:
       echo "=== Frontend container deployed successfully via AWS SSM! ==="
 
   tags:
-    - reading-comic-frontend-runner
+    - gitlab-runner-reading
